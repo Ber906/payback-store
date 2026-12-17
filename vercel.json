@@ -1,0 +1,1 @@
+{"framework":null,"functions":{"api/approve.js":{"maxDuration":60},"api/order.js":{"maxDuration":60}},"outputDirectory":"public"}
