@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Get Instant Access</title>
+<meta name="description" content="Pay via GCash QR and receive your file by email after verification." />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #000; color: #fff; min-height: 100dvh;
+    display: flex; justify-content: center; padding: 28px 18px 48px;
+    background-image:
+      radial-gradient(600px 300px at 15% -5%, rgba(37,244,238,.18), transparent 60%),
+      radial-gradient(600px 300px at 90% 0%, rgba(254,44,85,.16), transparent 60%);
+  }
+  main { width: 100%; max-width: 460px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; color: #a7f3d0;
+    background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35);
+    padding: 7px 12px; border-radius: 999px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+  h1 { font-size: clamp(34px, 9vw, 46px); line-height: 1.05; letter-spacing: -.02em; margin: 20px 0 12px; }
+  .desc { color: rgba(255,255,255,.68); font-size: 16px; line-height: 1.55; }
+  .card {
+    margin-top: 24px; background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 26px; padding: 22px;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .price { font-size: 38px; font-weight: 800; letter-spacing: -.02em; }
+  .once { color: rgba(255,255,255,.55); font-size: 13px; text-align: right; }
+  .qr-wrap { margin-top: 20px; background: #fff; border-radius: 20px; padding: 16px; text-align: center; }
+  .qr-wrap img { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; }
+  .qr-note { color: #111; font-size: 13.5px; line-height: 1.5; margin-top: 12px; font-weight: 600; }
+  .qr-sub { color: #555; font-size: 12.5px; line-height: 1.5; margin-top: 4px; }
+  .save-qr {
+    display: inline-block; margin-top: 14px; padding: 11px 22px; border-radius: 999px;
+    background: #007dfe; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  label { display: block; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.78); margin: 18px 0 8px; }
+  input[type="email"], input[type="text"] {
+    width: 100%; padding: 15px 16px; font-size: 16px; color: #fff;
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; outline: none;
+  }
+  input:focus { border-color: rgba(255,255,255,.55); }
+  input[type="file"] { width: 100%; font-size: 14px; color: rgba(255,255,255,.75); padding: 6px 0; }
+  .hint { font-size: 12.5px; color: rgba(255,255,255,.5); margin-top: 6px; line-height: 1.5; }
+  button {
+    width: 100%; margin-top: 20px; padding: 17px; border: 0; border-radius: 999px;
+    background: #fff; color: #000; font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  button:disabled { opacity: .55; cursor: wait; }
+  .error { display: none; margin-top: 12px; color: #fda4af; font-size: 14px; line-height: 1.45; }
+  .steps { margin-top: 26px; display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); font-size: 14px; font-weight: 700;
+  }
+  .step p { color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.5; padding-top: 4px; }
+  .step strong { color: #fff; }
+  footer { margin-top: 34px; color: rgba(255,255,255,.42); font-size: 12.5px; line-height: 1.6; text-align: center; }
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge"><span class="dot"></span> GCash payment · Email delivery</span>
+  <h1 id="productName">Loading…</h1>
+  <p class="desc" id="productDesc">Pay via GCash QR and receive your file by email after verification.</p>
+
+  <section class="card">
+    <div class="price-row">
+      <div class="price" id="productPrice">₱—</div>
+      <div class="once">one-time payment<br/>no subscription</div>
+    </div>
+
+    <div class="qr-wrap">
+      <img src="/gcash-qr.png" alt="GCash QR code" />
+      <p class="qr-note">Scan with GCash and pay the exact amount: <span id="qrAmount">₱—</span></p>
+      <p class="qr-sub">Same phone? Save the QR first, then in GCash tap Scan → upload from gallery.</p>
+      <a class="save-qr" href="/gcash-qr.png" download="gcash-qr.png">Save QR code</a>
+    </div>
+
+    <label for="email">Your email (dito ise-send ang file)</label>
+    <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" />
+
+    <label for="reference">GCash reference number</label>
+    <input id="reference" type="text" inputmode="numeric" placeholder="e.g. 1234567890123" />
+    <p class="hint">Makikita ito sa GCash receipt / transaction details pagkatapos magbayad.</p>
+
+    <label for="senderName">Your GCash name or number (optional)</label>
+    <input id="senderName" type="text" placeholder="e.g. Juan D. / 0917•••1234" />
+
+    <label for="screenshot">Screenshot of payment (recommended)</label>
+    <input id="screenshot" type="file" accept="image/*" />
+
+    <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" />
+
+    <button id="submitBtn">I already paid — submit</button>
+    <p class="error" id="errorBox"></p>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="num">1</div><p><strong>Scan the QR and pay</strong> the exact amount using GCash.</p></div>
+    <div class="step"><div class="num">2</div><p><strong>Submit your email + reference number</strong> above.</p></div>
+    <div class="step"><div class="num">3</div><p><strong>Wait for verification</strong> — your file will be sent to your email once your payment is confirmed.</p></div>
+  </section>
+
+  <footer>Digital product — delivered by email after payment verification.<br/>Please make sure your email address is correct.</footer>
+</main>
+<script>
+  const errorBox = document.getElementById("errorBox");
+  const submitBtn = document.getElementById("submitBtn");
+  function showError(msg) { errorBox.textContent = msg; errorBox.style.display = "block"; }
+
+  fetch("/api/product").then(r => r.json()).then(p => {
+    document.title = p.name;
+    document.getElementById("productName").textContent = p.name;
+    document.getElementById("productDesc").textContent = p.description;
+    document.getElementById("productPrice").textContent = p.priceFormatted;
+    document.getElementById("qrAmount").textContent = p.priceFormatted;
+  }).catch(() => showError("Could not load product details. Please refresh."));
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      if (!file) return resolve(null);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82).split(",")[1]);
+      };
+      img.onerror = () => resolve(null);
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  submitBtn.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const reference = document.getElementById("reference").value.trim();
+    const senderName = document.getElementById("senderName").value.trim();
+    errorBox.style.display = "none";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showError("Please enter a valid email address — dito ise-send ang file mo.");
+      return;
+    }
+    if (reference.replace(/[\s-]/g, "").length < 6) {
+      showError("Please enter the GCash reference number from your payment receipt.");
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting…";
+    try {
+      const screenshotBase64 = await compressImage(document.getElementById("screenshot").files[0]);
+      const res = await fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email, reference, senderName, screenshotBase64,
+          website: document.getElementById("website").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Submission failed");
+      location.href = "/success.html?order=" + encodeURIComponent(data.orderId || "");
+    } catch (err) {
+      showError(err.message || "Something went wrong. Please try again.");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "I already paid — submit";
+    }
+  });
+</script>
+</body>
+</html>

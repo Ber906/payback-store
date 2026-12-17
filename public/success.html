@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Order submitted</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #000; color: #fff; min-height: 100dvh; display: flex; justify-content: center;
+    padding: 48px 18px; text-align: center;
+    background-image: radial-gradient(600px 300px at 50% -5%, rgba(52,211,153,.2), transparent 60%);
+  }
+  main { width: 100%; max-width: 440px; }
+  .icon {
+    width: 84px; height: 84px; margin: 0 auto 24px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 38px;
+    background: rgba(52,211,153,.14); border: 1px solid rgba(52,211,153,.4);
+  }
+  h1 { font-size: 32px; letter-spacing: -.02em; margin-bottom: 12px; }
+  p { color: rgba(255,255,255,.72); line-height: 1.65; font-size: 16px; }
+  .order { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,.5); }
+  a.btn {
+    display: inline-block; margin-top: 28px; padding: 15px 30px; border-radius: 999px;
+    background: #fff; color: #000; font-weight: 700; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon">✓</div>
+  <h1>Order submitted!</h1>
+  <p>We received your GCash payment details.<br/>
+  Your file will be sent to your email <strong>after we verify your payment</strong> —
+  please wait a bit and check your <strong>inbox and spam folder</strong>.</p>
+  <p class="order" id="orderId"></p>
+  <a class="btn" href="/">Back to store</a>
+</main>
+<script>
+  const order = new URLSearchParams(location.search).get("order");
+  if (order) document.getElementById("orderId").textContent = "Order ID: " + order;
+</script>
+</body>
+</html>
